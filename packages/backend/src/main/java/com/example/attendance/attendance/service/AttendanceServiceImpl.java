@@ -57,6 +57,7 @@ public class AttendanceServiceImpl implements AttendanceService {
     @Override
     @Transactional
     public AttendanceRecordResponse clockIn(UUID employeeId, String workType, String memo) {
+        validateWorkType(workType);
         validateMemo(memo);
         var employee = findEmployeeOrThrow(employeeId);
         var today = LocalDate.now(clock);
@@ -88,6 +89,7 @@ public class AttendanceServiceImpl implements AttendanceService {
     @Override
     @Transactional
     public AttendanceRecordResponse clockOut(UUID employeeId, String workType, String memo) {
+        validateWorkType(workType);
         validateMemo(memo);
         var today = LocalDate.now(clock);
         var record = attendanceRepository.findByEmployeeIdAndWorkDateAndClockOutIsNull(employeeId, today)
@@ -106,8 +108,9 @@ public class AttendanceServiceImpl implements AttendanceService {
         var record = attendanceRepository.findById(recordId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Record not found"));
         if (!record.getEmployee().getId().equals(employeeId)) {
-            throw new IllegalStateException("Only the record owner can edit the memo");
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Only the record owner can edit the memo");
         }
+        validateWorkType(workType);
         validateMemo(memo);
 
         applyMemo(record, employeeId, workType, memo);
@@ -261,6 +264,12 @@ public class AttendanceServiceImpl implements AttendanceService {
         if (workType != null || memo != null) {
             record.setMemoUpdatedAt(Instant.now(clock));
             record.setMemoUpdatedBy(employeeId);
+        }
+    }
+
+    private void validateWorkType(String workType) {
+        if (workType != null && workType.length() > 50) {
+            throw new IllegalArgumentException("WorkType must not exceed 50 characters");
         }
     }
 

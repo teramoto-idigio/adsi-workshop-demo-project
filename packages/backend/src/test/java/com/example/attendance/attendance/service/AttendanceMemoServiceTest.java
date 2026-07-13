@@ -200,7 +200,7 @@ class AttendanceMemoServiceTest {
 
             assertThatThrownBy(
                     () -> service.updateMemo(recordId, employee.getId(), "リモート勤務", "テスト")
-            ).isInstanceOf(IllegalStateException.class);
+            ).isInstanceOf(org.springframework.web.server.ResponseStatusException.class);
         }
     }
 }
