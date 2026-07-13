@@ -12,7 +12,13 @@ public interface AttendanceService {
 
     AttendanceRecordResponse clockIn(UUID employeeId);
 
+    AttendanceRecordResponse clockIn(UUID employeeId, String workType, String memo);
+
     AttendanceRecordResponse clockOut(UUID employeeId);
+
+    AttendanceRecordResponse clockOut(UUID employeeId, String workType, String memo);
+
+    AttendanceRecordResponse updateMemo(UUID recordId, UUID employeeId, String workType, String memo);
 
     TodayStatusResponse getTodayStatus(UUID employeeId);
 
