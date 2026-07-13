@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { formatTime } from "./format";
 import { useClockIn, useClockOut, useTodayStatus } from "./useAttendance";
+import { WORK_TYPE_OPTIONS } from "./work-types";
 
 function CurrentTime() {
   const [now, setNow] = useState(() => new Date());
@@ -44,10 +45,13 @@ const STATUS_LABELS = {
   CLOCKED_OUT: "退勤済み",
 } as const;
 
+
 export function ClockButtons() {
   const { data: todayStatus, isLoading } = useTodayStatus();
   const clockInMutation = useClockIn();
   const clockOutMutation = useClockOut();
+  const [workType, setWorkType] = useState("");
+  const [memo, setMemo] = useState("");
 
   if (isLoading) {
     return (
@@ -80,11 +84,32 @@ export function ClockButtons() {
           </span>
         )}
       </div>
+      <div className="max-w-md mx-auto space-y-3">
+        <select
+          data-testid="work-type-select"
+          value={workType}
+          onChange={(e) => setWorkType(e.target.value)}
+          className="w-full rounded-lg border px-3 py-2 text-sm"
+        >
+          <option value="">勤務種別を選択（任意）</option>
+          {WORK_TYPE_OPTIONS.map((opt) => (
+            <option key={opt} value={opt}>{opt}</option>
+          ))}
+        </select>
+        <textarea
+          placeholder="メモ（任意・200文字以内）"
+          value={memo}
+          onChange={(e) => setMemo(e.target.value)}
+          maxLength={200}
+          rows={2}
+          className="w-full rounded-lg border px-3 py-2 text-sm resize-none"
+        />
+      </div>
       <div className="grid grid-cols-2 gap-4 max-w-md mx-auto">
         <button
           type="button"
           disabled={!canClockIn || isPending}
-          onClick={() => clockInMutation.mutate()}
+          onClick={() => clockInMutation.mutate({ workType: workType || undefined, memo: memo || undefined })}
           className="flex flex-col items-center justify-center gap-2 rounded-xl bg-blue-500 py-8 text-white transition-colors hover:bg-blue-600 active:bg-blue-700 disabled:bg-gray-200 disabled:text-gray-400"
         >
           <LogIn className="h-8 w-8" />
@@ -93,7 +118,7 @@ export function ClockButtons() {
         <button
           type="button"
           disabled={!canClockOut || isPending}
-          onClick={() => clockOutMutation.mutate()}
+          onClick={() => clockOutMutation.mutate({ workType: workType || undefined, memo: memo || undefined })}
           className="flex flex-col items-center justify-center gap-2 rounded-xl bg-orange-500 py-8 text-white transition-colors hover:bg-orange-600 active:bg-orange-700 disabled:bg-gray-200 disabled:text-gray-400"
         >
           <LogOut className="h-8 w-8" />
