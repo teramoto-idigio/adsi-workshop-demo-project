@@ -20,6 +20,7 @@ import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.UUID;
@@ -60,6 +61,10 @@ public class Employee {
     private LocalDate hireDate;
 
     private LocalDate retireDate;
+
+    @Column(name = "annual_leave_balance", nullable = false, precision = 4, scale = 1)
+    @Builder.Default
+    private BigDecimal annualLeaveBalance = new BigDecimal("20.0");
 
     @Version
     private Long version;
