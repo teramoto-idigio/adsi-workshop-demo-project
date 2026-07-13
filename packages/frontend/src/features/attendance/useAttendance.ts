@@ -27,12 +27,17 @@ export function useTodayStatus() {
   });
 }
 
+export interface ClockMemoParams {
+  workType?: string;
+  memo?: string;
+}
+
 export function useClockIn() {
   const { user } = useAuth();
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: () => clockIn(user!.id),
+    mutationFn: (params?: ClockMemoParams) => clockIn(user!.id, params?.workType, params?.memo),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: TODAY_STATUS_KEY });
       toast.success("出勤を記録しました");
@@ -45,7 +50,7 @@ export function useClockOut() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: () => clockOut(user!.id),
+    mutationFn: (params?: ClockMemoParams) => clockOut(user!.id, params?.workType, params?.memo),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: TODAY_STATUS_KEY });
       toast.success("退勤を記録しました");

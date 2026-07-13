@@ -46,6 +46,16 @@ public class AttendanceRecord {
 
     private Instant clockOut;
 
+    @Column(length = 50)
+    private String workType;
+
+    @Column(length = 200)
+    private String memo;
+
+    private Instant memoUpdatedAt;
+
+    private UUID memoUpdatedBy;
+
     @Column(nullable = false)
     @Builder.Default
     private boolean corrected = false;
