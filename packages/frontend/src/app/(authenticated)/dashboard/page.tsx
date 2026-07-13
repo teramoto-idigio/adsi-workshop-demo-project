@@ -24,7 +24,13 @@ function BearIllustration() {
       {/* 鼻 */}
       <ellipse cx="100" cy="120" rx="8" ry="6" fill="#2C1810" />
       {/* 口 */}
-      <path d="M 93 130 Q 100 140 107 130" stroke="#2C1810" strokeWidth="2" fill="none" strokeLinecap="round" />
+      <path
+        d="M 93 130 Q 100 140 107 130"
+        stroke="#2C1810"
+        strokeWidth="2"
+        fill="none"
+        strokeLinecap="round"
+      />
       {/* ほっぺ */}
       <circle cx="70" cy="115" r="8" fill="#E8A0A0" opacity="0.5" />
       <circle cx="130" cy="115" r="8" fill="#E8A0A0" opacity="0.5" />

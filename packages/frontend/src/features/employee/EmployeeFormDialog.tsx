@@ -47,6 +47,11 @@ const INITIAL_FORM: FormState = {
   hireDate: "",
 };
 
+const ROLE_LABELS: Record<string, string> = {
+  EMPLOYEE: "一般",
+  ADMIN: "管理者",
+};
+
 export function EmployeeFormDialog({
   open,
   onOpenChange,
@@ -179,10 +184,9 @@ export function EmployeeFormDialog({
           >
             <SelectTrigger>
               <SelectValue placeholder="ロールを選択">
-                {(value: string | null) => {
-                  const labels: Record<string, string> = { EMPLOYEE: "一般", ADMIN: "管理者" };
-                  return value ? (labels[value] ?? value) : "ロールを選択";
-                }}
+                {(value: string | null) =>
+                  value ? (ROLE_LABELS[value] ?? value) : "ロールを選択"
+                }
               </SelectValue>
             </SelectTrigger>
             <SelectContent>
