@@ -31,8 +31,8 @@ export default function HistoryPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold">勤怠履歴</h1>
+      <div className="flex items-center justify-between rounded-lg bg-orange-500 px-4 py-3">
+        <h1 className="text-2xl font-bold text-white">今月の勤怠</h1>
         <MonthSelector year={year} month={month} onChange={handleMonthChange} />
       </div>
       <MonthlySummary summary={data?.summary} isLoading={isLoading} />

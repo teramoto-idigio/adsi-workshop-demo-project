@@ -1,6 +1,6 @@
 "use client";
 
-import { BarChart3, Building2, CheckSquare, Clock, FileEdit, History, LayoutDashboard, Users } from "lucide-react";
+import { BarChart3, Building2, CalendarDays, CheckSquare, Clock, FileEdit, History, LayoutDashboard, Users } from "lucide-react";
 import Link from "next/link";
 import {
   Sidebar,
@@ -23,10 +23,12 @@ export function AppSidebar() {
     { title: "打刻", href: "/attendance", icon: Clock },
     { title: "勤怠履歴", href: "/history", icon: History },
     { title: "修正申請", href: "/corrections", icon: FileEdit },
+    { title: "有給休暇", href: "/leaves", icon: CalendarDays },
   ];
 
   const managerItems = [
     { title: "承認", href: "/approvals", icon: CheckSquare },
+    { title: "有給承認", href: "/approvals/leaves", icon: CalendarDays },
   ];
 
   const adminItems = [
